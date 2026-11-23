@@ -1,0 +1,25 @@
+ATLAS — LANDING PAGE
+
+Abra index.html no navegador. Não é necessário instalar ou compilar nada.
+
+Versão experimental: cinco famílias tipográficas locais, títulos cinéticos e a seção interativa Muitas mentes. Uma direção., com três composições pelo botão Trocar perspectiva.
+
+Versão cinematográfica: role para transformar a marca em partículas, toque no controle orbital para expandir o campo e explore os três pilares pelo scroll ou pelos botões.
+A preferência do sistema por movimento reduzido e o botão de pausa mantêm todo o conteúdo acessível.
+
+Equipe: as quatro fotos, quatro GitHubs e quatro LinkedIns já estão preenchidos em team.js.
+Os nomes e papéis vieram da apresentação fornecida. Fotos atualizadas fornecidas por Vulpi. Perfis identificados no repositório indicado e nos perfis públicos da equipe.
+Para futuras alterações, edite team.js.
+
+Publicação gratuita sugerida: GitHub Pages.
+1. Crie um repositório público separado, por exemplo atlas-landing.
+2. Coloque o conteúdo desta pasta na raiz do repositório.
+3. Em Settings > Pages, selecione Deploy from a branch > main > / (root) e salve.
+4. Aguarde o GitHub informar a URL publicada.
+
+O arquivo .nojekyll é intencional. Os caminhos são relativos e funcionam também em /atlas-landing/.
+
+Página estática: a demonstração é ilustrativa, sem backend ou chamadas a modelos de IA.
+O site funciona sem CDNs, cookies, rastreamento ou serviços externos.
+
+Referências de concepção: taste-skill (direção de arte e composição), awesome-design-md (consistência dos tokens) e Web Interface Guidelines oficiais da Vercel (acessibilidade e interação). O link de tmustier fornecido estava indisponível durante a consulta.

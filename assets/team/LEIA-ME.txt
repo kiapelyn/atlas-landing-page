@@ -1,0 +1,2 @@
+Coloque as fotos da equipe nesta pasta e informe o caminho em team.js.
+Exemplo: assets/team/evelyn.jpg
