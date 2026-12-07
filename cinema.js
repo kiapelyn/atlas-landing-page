@@ -73,7 +73,7 @@ function updateScenes(){
  statement.classList.toggle('in-light',grow>.52);
  const cardProgress=(off||compactLayout)?0:clamp((scrollY-metrics.pillarTop+110)/Math.max(1,metrics.pillarTravel-120));
  const slide=smooth(.15,.32,cardProgress)+smooth(.64,.81,cardProgress);
- if(!off)pillars.style.transform='translate3d('+(-slide*(metrics.pillarWidth+metrics.pillarGap))+'px,0,0)';else pillars.style.transform='none';
+ if(!off&&!compactLayout)pillars.style.transform='translate3d('+(-slide*(metrics.pillarWidth+metrics.pillarGap))+'px,0,0)';else pillars.style.transform='none';
  const active=Math.round(slide);
  if(lastPillar!==active){lastPillar=active;dots.forEach((dot,i)=>dot.classList.toggle('active',i===active)); if($('.pillar-current')){ $('.pillar-current').textContent=(active+1)+' / '+pillarItems.length; $('[data-pillar-step=previous]').disabled=active===0; $('[data-pillar-step=next]').disabled=active===pillarItems.length-1; }}
  const map=$('.fragment-map');const mapRect=map.getBoundingClientRect();
@@ -205,7 +205,7 @@ const motionObserver=new MutationObserver(()=>{measure();updateScenes();if(motio
 motionObserver.observe(root,{attributes:true,attributeFilter:['class']});
 window.addEventListener('scroll',scheduleRefresh,{passive:true});
 let resizeTimeout;
-window.addEventListener('resize',()=>{clearTimeout(resizeTimeout);resizeTimeout=setTimeout(geometry,120);},{passive:true});
+window.addEventListener('resize',()=>{clearTimeout(resizeTimeout);resizeTimeout=setTimeout(()=>{const rect=stage.getBoundingClientRect();if(Math.abs(rect.width-width)>.5||Math.abs(rect.height-height)>.5)geometry();else{measure();updateScenes();}},120);},{passive:true});
 reduced.addEventListener('change',()=>{measure();updateScenes();motionOff()?stop():resume();});
 gravity.addEventListener('click',()=>{
  expanded=!expanded;gravity.setAttribute('aria-pressed',String(expanded));gravity.setAttribute('aria-label',expanded?'Recolher o campo orbital':'Expandir o campo orbital');
@@ -250,7 +250,7 @@ function loadMask(){
 const nav=document.createElement('div');nav.className='pillar-navigation';
 nav.innerHTML='<button type="button" data-pillar-step="previous" aria-label="Ver pilar anterior" disabled>‹</button><span class="pillar-current" aria-live="polite">1 / 3</span><button type="button" data-pillar-step="next" aria-label="Ver próximo pilar">›</button>';
 pillarPin.append(nav);
-nav.addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;const destination=clamp(lastPillar+(button.dataset.pillarStep==='next'?1:-1),0,pillarItems.length-1);const stops=[0,.48,1];const scrollTarget=metrics.pillarTop-110+stops[destination]*Math.max(1,metrics.pillarTravel-120);window.scrollTo({top:scrollTarget,behavior:motionOff()?'instant':'smooth'});});
+nav.addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;const destination=clamp(lastPillar+(button.dataset.pillarStep==='next'?1:-1),0,pillarItems.length-1);const stops=[0,.48,1];const scrollTarget=metrics.pillarTop-110+stops[destination]*Math.max(1,metrics.pillarTravel-120);window.scrollTo({top:scrollTarget,behavior:motionOff()?'auto':'smooth'});});
 
 root.classList.add('cinema-ready');geometry();loadMask();resume();
 window.addEventListener('load',()=>{measure();updateScenes();},{once:true});

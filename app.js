@@ -11,7 +11,7 @@ function syncMotion() {
   root.classList.toggle('motion-paused', paused);
   motionButton.setAttribute('aria-pressed', String(paused));
   motionButton.setAttribute('aria-label', paused ? 'Retomar animações' : 'Pausar animações');
-  motionButton.firstElementChild.textContent = paused ? '▷' : 'Ⅱ';
+  motionButton.firstElementChild.innerHTML = paused ? "<svg class=\"atlas-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M7 4l14 8-14 8Z\"/></svg>" : "<svg class=\"atlas-icon\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 5v14M16 5v14\"/></svg>";
   if (paused) $$('.reveal').forEach(el => el.classList.add('visible'));
 }
 syncMotion();
